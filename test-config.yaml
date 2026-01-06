@@ -1,0 +1,117 @@
+# Functional Test Configuration for NetDebug
+# Tests real targets: google.com, iran.gov.ir, and internal DNS
+
+global:
+  # Check every 30 seconds for testing (faster than production)
+  interval: 30s
+  jitter: 2s
+  concurrency: 10
+
+  timeout:
+    dns: 3s      # DNS timeout
+    tcp: 5s      # TCP connection timeout
+    http: 10s    # HTTP request timeout
+    trace: 20s   # Traceroute/MTR timeout
+
+  heavy_checks:
+    enabled: true
+    trigger:
+      consecutive_failures: 2        # Trigger after 2 failures (testing)
+      latency_p95_ms_threshold: 2000 # Trigger if P95 > 2s
+    cooldown: 5m                     # 5 minute cooldown for testing
+
+  dns:
+    # Test with multiple resolver modes
+    default_mode: resolv_conf   # Use system resolver first
+
+    # Explicit resolvers to test DNS fallback
+    explicit_resolvers:
+      - "1.1.1.1:53"       # Cloudflare DNS
+      - "8.8.8.8:53"       # Google DNS
+
+    # Fallback resolvers if primary fails
+    fallback_resolvers:
+      - "9.9.9.9:53"       # Quad9 DNS
+      - "208.67.222.222:53" # OpenDNS
+
+    query_types: ["A", "AAAA"]  # Test both IPv4 and IPv6
+    prefer_ipv4: true
+
+  http:
+    method: "GET"
+    follow_redirects: false  # Don't follow redirects for testing
+    user_agent: "NetDebug-FunctionalTest/1.0"
+    headers:
+      Accept: "*/*"
+      Accept-Language: "en-US,en;q=0.9"
+
+  output:
+    log_level: "info"
+    log_json: true
+    include_body_snippet: true    # Include response body for testing
+    body_snippet_max_bytes: 512   # First 512 bytes
+
+# Test targets covering various scenarios
+targets:
+  # Target 1: Google.com - Should always work
+  - name: "google-https"
+    type: "domain"
+    value: "google.com"
+    ports: [80, 443]
+    http:
+      url: "https://google.com/"
+      expected_status: [200, 301, 302]  # Google redirects are OK
+
+  # Target 2: Google DNS - Public DNS server
+  - name: "google-dns"
+    type: "ip"
+    value: "8.8.8.8"
+    ports: [53]
+
+  # Target 3: Cloudflare DNS - Another DNS server
+  - name: "cloudflare-dns"
+    type: "ip"
+    value: "1.1.1.1"
+    ports: [53, 443]  # Test both DNS and HTTPS
+    http:
+      url: "https://1.1.1.1/"
+      expected_status: [200, 301, 302, 400, 403]  # Various responses OK
+
+  # Target 4: Iran.gov.ir - May have connectivity issues
+  - name: "iran-gov"
+    type: "domain"
+    value: "iran.gov.ir"
+    ports: [80, 443]
+    http:
+      url: "http://iran.gov.ir/"
+      expected_status: [200, 301, 302, 403, 503]  # Various responses possible
+
+  # Target 5: GitHub API - Always up, good for testing
+  - name: "github-api"
+    type: "domain"
+    value: "api.github.com"
+    ports: [443]
+    http:
+      url: "https://api.github.com/"
+      expected_status: [200]
+
+  # Target 6: Example.com - IANA test domain
+  - name: "example-com"
+    type: "domain"
+    value: "example.com"
+    ports: [80, 443]
+    http:
+      url: "http://example.com/"
+      expected_status: [200]
+
+  # Target 7: Unreachable IP for failure testing
+  - name: "unreachable-test"
+    type: "ip"
+    value: "192.0.2.1"  # TEST-NET-1, reserved, should fail
+    ports: [80, 443]
+
+  # Target 8: Non-existent domain for DNS failure testing
+  - name: "nonexistent-domain"
+    type: "domain"
+    value: "this-domain-definitely-does-not-exist-12345.com"
+    ports: [80]

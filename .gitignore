@@ -1,0 +1,56 @@
+# Binaries
+netdebug
+netdebug-test
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+coverage.txt
+coverage.html
+
+# Test outputs
+test-output.txt
+coverage-output.txt
+integration-output.txt
+functional-test.log
+vet-output.txt
+build-output.txt
+
+# Dependency directories
+vendor/
+
+# Go workspace file
+go.work
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Build artifacts
+dist/
+build/
+
+# Logs
+*.log
+
+# Local configuration (keep example configs)
+# config.local.yaml

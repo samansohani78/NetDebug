@@ -1,0 +1,62 @@
+global:
+  interval: 60s
+  jitter: 5s
+  concurrency: 50
+
+  timeout:
+    dns: 2s
+    tcp: 3s
+    http: 5s
+    trace: 15s
+
+  heavy_checks:
+    enabled: true
+    trigger:
+      consecutive_failures: 3
+      latency_p95_ms_threshold: 1500
+    cooldown: 10m
+
+  dns:
+    default_mode: resolv_conf   # resolv_conf | explicit
+    explicit_resolvers:
+      - "1.1.1.1:53"
+      - "8.8.8.8:53"
+    fallback_resolvers:
+      - "9.9.9.9:53"
+    query_types: ["A", "AAAA"]
+    prefer_ipv4: true
+
+  http:
+    method: "GET"
+    follow_redirects: false
+    user_agent: "netdebug/1.0"
+    headers:
+      Accept: "*/*"
+
+  output:
+    log_level: "info"
+    log_json: true
+    include_body_snippet: false
+    body_snippet_max_bytes: 256
+
+targets:
+  - name: "google"
+    type: "domain"
+    value: "google.com"
+    ports: [80, 443]
+    http:
+      url: "https://google.com/"
+      expected_status: [200, 301, 302]
+
+  - name: "internal-service"
+    type: "domain"
+    value: "service-a.default.svc.cluster.local"
+    ports: [8080]
+    http:
+      url: "http://service-a.default.svc.cluster.local:8080/health"
+      expected_status: [200]
+
+  - name: "public-dns"
+    type: "ip"
+    value: "1.1.1.1"
+    ports: [53]
