@@ -10,21 +10,21 @@ import (
 
 // Config represents the complete configuration
 type Config struct {
-	Global  GlobalConfig  `yaml:"global"`
+	Global  GlobalConfig   `yaml:"global"`
 	Targets []TargetConfig `yaml:"targets"`
 }
 
 // GlobalConfig contains global settings
 type GlobalConfig struct {
-	Interval    time.Duration  `yaml:"interval"`
-	Jitter      time.Duration  `yaml:"jitter"`
-	Concurrency int            `yaml:"concurrency"`
+	Interval    time.Duration `yaml:"interval"`
+	Jitter      time.Duration `yaml:"jitter"`
+	Concurrency int           `yaml:"concurrency"`
 
-	Timeout     TimeoutConfig  `yaml:"timeout"`
+	Timeout     TimeoutConfig    `yaml:"timeout"`
 	HeavyChecks HeavyCheckConfig `yaml:"heavy_checks"`
-	DNS         DNSConfig      `yaml:"dns"`
-	HTTP        HTTPConfig     `yaml:"http"`
-	Output      OutputConfig   `yaml:"output"`
+	DNS         DNSConfig        `yaml:"dns"`
+	HTTP        HTTPConfig       `yaml:"http"`
+	Output      OutputConfig     `yaml:"output"`
 }
 
 // TimeoutConfig contains timeout settings for different check types
@@ -44,8 +44,8 @@ type HeavyCheckConfig struct {
 
 // TriggerConfig defines when to trigger heavy checks
 type TriggerConfig struct {
-	ConsecutiveFailures    int `yaml:"consecutive_failures"`
-	LatencyP95MsThreshold  int `yaml:"latency_p95_ms_threshold"`
+	ConsecutiveFailures   int `yaml:"consecutive_failures"`
+	LatencyP95MsThreshold int `yaml:"latency_p95_ms_threshold"`
 }
 
 // DNSConfig contains DNS resolution settings
@@ -67,18 +67,18 @@ type HTTPConfig struct {
 
 // OutputConfig controls logging and output
 type OutputConfig struct {
-	LogLevel             string `yaml:"log_level"`
-	LogJSON              bool   `yaml:"log_json"`
-	IncludeBodySnippet   bool   `yaml:"include_body_snippet"`
-	BodySnippetMaxBytes  int    `yaml:"body_snippet_max_bytes"`
+	LogLevel            string `yaml:"log_level"`
+	LogJSON             bool   `yaml:"log_json"`
+	IncludeBodySnippet  bool   `yaml:"include_body_snippet"`
+	BodySnippetMaxBytes int    `yaml:"body_snippet_max_bytes"`
 }
 
 // TargetConfig represents a single target to monitor
 type TargetConfig struct {
-	Name  string           `yaml:"name"`
-	Type  string           `yaml:"type"` // "domain" or "ip"
-	Value string           `yaml:"value"`
-	Ports []int            `yaml:"ports"`
+	Name  string            `yaml:"name"`
+	Type  string            `yaml:"type"` // "domain" or "ip"
+	Value string            `yaml:"value"`
+	Ports []int             `yaml:"ports"`
 	HTTP  *TargetHTTPConfig `yaml:"http,omitempty"`
 }
 

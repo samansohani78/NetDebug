@@ -12,8 +12,8 @@ import (
 
 // Server represents the HTTP API server
 type Server struct {
-	store  *store.ResultStore
-	mux    *http.ServeMux
+	store *store.ResultStore
+	mux   *http.ServeMux
 }
 
 // NewServer creates a new API server

@@ -13,7 +13,7 @@ import (
 
 // DNSChecker performs DNS resolution checks
 type DNSChecker struct {
-	config *config.DNSConfig
+	config  *config.DNSConfig
 	timeout time.Duration
 }
 

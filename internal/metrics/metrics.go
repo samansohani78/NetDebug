@@ -1,8 +1,6 @@
 package metrics
 
 import (
-	"time"
-
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promauto"
 	"github.com/ssohani/netdebug/pkg/model"
@@ -10,10 +8,10 @@ import (
 
 // Metrics holds all Prometheus metrics
 type Metrics struct {
-	checkSuccess       *prometheus.GaugeVec
-	checkDuration      *prometheus.HistogramVec
-	failTotal          *prometheus.CounterVec
-	lastSuccessTime    *prometheus.GaugeVec
+	checkSuccess    *prometheus.GaugeVec
+	checkDuration   *prometheus.HistogramVec
+	failTotal       *prometheus.CounterVec
+	lastSuccessTime *prometheus.GaugeVec
 }
 
 // NewMetrics creates and registers all Prometheus metrics

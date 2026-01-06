@@ -13,9 +13,9 @@ const (
 
 // ResultStore stores check results with a ring buffer
 type ResultStore struct {
-	mu           sync.RWMutex
-	results      map[string]*targetResults // key: target name
-	maxResults   int
+	mu         sync.RWMutex
+	results    map[string]*targetResults // key: target name
+	maxResults int
 }
 
 // targetResults holds results and statistics for a single target

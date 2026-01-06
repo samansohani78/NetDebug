@@ -1,8 +1,6 @@
 package analyzer
 
 import (
-	"strings"
-
 	"github.com/ssohani/netdebug/pkg/model"
 )
 

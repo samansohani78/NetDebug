@@ -1,3 +1,4 @@
+//go:build integration
 // +build integration
 
 package scheduler
@@ -52,9 +53,9 @@ func TestScheduler_Integration(t *testing.T) {
 				Headers:         map[string]string{},
 			},
 			Output: config.OutputConfig{
-				LogJSON:              true,
-				IncludeBodySnippet:   false,
-				BodySnippetMaxBytes:  256,
+				LogJSON:             true,
+				IncludeBodySnippet:  false,
+				BodySnippetMaxBytes: 256,
 			},
 		},
 		Targets: []config.TargetConfig{

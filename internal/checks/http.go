@@ -15,10 +15,10 @@ import (
 
 // HTTPChecker performs HTTP/HTTPS checks
 type HTTPChecker struct {
-	client  *http.Client
-	config  *config.HTTPConfig
-	timeout time.Duration
-	includeBodySnippet bool
+	client              *http.Client
+	config              *config.HTTPConfig
+	timeout             time.Duration
+	includeBodySnippet  bool
 	bodySnippetMaxBytes int
 }
 
